@@ -1,0 +1,33 @@
+{% extends 'game/base.html' %}
+
+{% block content %}
+<section class="card result-card">
+  <h2>Time is up!</h2>
+  {% if candidate %}
+    <p class="result-score">{{ candidate.score }} correct guesses</p>
+    <p>Great job {{ candidate.first_name }}! Refresh the leaderboard to see your ranking.</p>
+  {% else %}
+    <p class="result-score">No active game found.</p>
+  {% endif %}
+  <a class="button" href="{% url 'register' %}">Play again</a>
+</section>
+
+<section class="leaderboard">
+  <div class="section-title">
+    <h2>Leaderboard</h2>
+    <span>Top performers</span>
+  </div>
+  <div class="leaderboard-grid">
+    {% for contender in leaderboard %}
+      <div class="leaderboard-card">
+        <p class="leaderboard-name">{{ contender.first_name }} {{ contender.last_name }}</p>
+        <p class="leaderboard-score">{{ contender.score }} pts</p>
+      </div>
+    {% empty %}
+      <div class="empty-state">
+        <p>No scores yet. Be the first to shine!</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

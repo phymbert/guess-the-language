@@ -1,0 +1,11 @@
+[project]
+name = "guess-the-language"
+version = "0.1.0"
+description = "Devoxx 2026 Guess the Language quiz app"
+requires-python = ">=3.12"
+dependencies = [
+  "Django>=5.0,<7.0",
+]
+
+[tool.uv]
+package = false
