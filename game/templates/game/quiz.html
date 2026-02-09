@@ -1,0 +1,49 @@
+{% extends 'game/base.html' %}
+
+{% block content %}
+<section class="quiz-header">
+  <div>
+    <h2>Question {{ question_number }} / {{ total_questions }}</h2>
+    <p>Player: {{ candidate.first_name }} {{ candidate.last_name }}</p>
+  </div>
+  <div class="timer" data-remaining="{{ remaining_seconds }}">
+    <span>Time left</span>
+    <strong id="timer-value">{{ remaining_seconds }}</strong>s
+  </div>
+</section>
+
+<section class="card">
+  <div class="snippet-header">
+    <h3>{{ snippet.title }}</h3>
+    <span class="chip">Pick the language</span>
+  </div>
+  <pre class="snippet"><code>{{ snippet.code }}</code></pre>
+  <form method="post" class="form">
+    {% csrf_token %}
+    <div class="radio-group">
+      {% for radio in form.selected_language %}
+        <label class="radio-card">
+          {{ radio.tag }}
+          <span>{{ radio.choice_label }}</span>
+        </label>
+      {% endfor %}
+    </div>
+    <button type="submit" class="button">Next</button>
+  </form>
+</section>
+
+<script>
+  const timerEl = document.querySelector('.timer');
+  const valueEl = document.getElementById('timer-value');
+  let remaining = parseInt(timerEl.dataset.remaining, 10);
+  const tick = () => {
+    remaining -= 1;
+    if (remaining <= 0) {
+      window.location.href = "{% url 'results' %}";
+      return;
+    }
+    valueEl.textContent = remaining;
+  };
+  setInterval(tick, 1000);
+</script>
+{% endblock %}

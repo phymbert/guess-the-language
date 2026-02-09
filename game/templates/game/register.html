@@ -1,0 +1,45 @@
+{% extends 'game/base.html' %}
+
+{% block content %}
+<section class="card">
+  <h2>Welcome challenger</h2>
+  <p>Enter your details to claim your spot on the leaderboard.</p>
+  <form method="post" class="form">
+    {% csrf_token %}
+    <div class="form-grid">
+      <label>
+        <span>First name</span>
+        {{ form.first_name }}
+      </label>
+      <label>
+        <span>Last name</span>
+        {{ form.last_name }}
+      </label>
+      <label>
+        <span>Email</span>
+        {{ form.email }}
+      </label>
+    </div>
+    <button type="submit" class="button">Start</button>
+  </form>
+</section>
+
+<section class="leaderboard">
+  <div class="section-title">
+    <h2>Leaderboard</h2>
+    <span>See who is already winning</span>
+  </div>
+  <div class="leaderboard-grid">
+    {% for candidate in leaderboard %}
+      <div class="leaderboard-card">
+        <p class="leaderboard-name">{{ candidate.first_name }} {{ candidate.last_name }}</p>
+        <p class="leaderboard-score">{{ candidate.score }} pts</p>
+      </div>
+    {% empty %}
+      <div class="empty-state">
+        <p>No scores yet. Be the first to shine!</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
